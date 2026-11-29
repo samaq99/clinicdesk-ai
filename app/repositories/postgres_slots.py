@@ -17,6 +17,8 @@ class PostgresSlotRepository:
             return [s for s in self.slots if s not in booked]
 
     def save_booking(self, slot_id: str, patient_id: str) -> None:
-        with psycopg.connect(self.db_url) as conn:
-            conn.execute("insert into bookings (slot_id, patient_id) values (%s,%s)", (slot_id, patient_id),)
-            
+        try:
+            with psycopg.connect(self.db_url) as conn:
+                conn.execute("insert into bookings (slot_id, patient_id) values (%s,%s)", (slot_id, patient_id),)
+        except psycopg.errors.UniqueViolation as e:
+            raise ValueError(f"Slot ID # {slot_id} was just booked by someone else") from e
