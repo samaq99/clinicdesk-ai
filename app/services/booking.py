@@ -1,7 +1,7 @@
 from app.repositories.base import SlotRepository
 
 
-def book_slot(repo: SlotRepository, slot_id: str, patient_id: str) -> str:
+def book_slot(repo: SlotRepository, slot_id: str, patient_id: int) -> str:
     if not slot_id:
         raise ValueError("No Slot is selected")
     if not repo.is_free(slot_id):

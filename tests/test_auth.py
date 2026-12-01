@@ -11,7 +11,7 @@ TEST_DB_URL = Settings(postgres_db="clinicdesk_test").database_url
 @pytest.fixture
 def patients_repo():
     with psycopg.connect(TEST_DB_URL) as conn:
-        conn.execute("truncate patients")
+        conn.execute("truncate patients, bookings")
     return PostgresPatientsRepository(TEST_DB_URL)
 
 
