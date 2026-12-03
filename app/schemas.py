@@ -10,3 +10,8 @@ class RegisterIn(BaseModel):
 class LoginIn(BaseModel):
     phone: str
     password: str
+
+
+class BookIn(BaseModel):
+    slot_id: str
+
