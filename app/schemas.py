@@ -5,3 +5,8 @@ class RegisterIn(BaseModel):
     full_name: str
     phone: str
     password: str
+
+
+class LoginIn(BaseModel):
+    phone: str
+    password: str
