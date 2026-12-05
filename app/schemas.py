@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class RegisterIn(BaseModel):
@@ -15,3 +15,6 @@ class LoginIn(BaseModel):
 class BookIn(BaseModel):
     slot_id: str
 
+
+class ChatIn(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
